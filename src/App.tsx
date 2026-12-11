@@ -1,0 +1,71 @@
+
+import { useEffect, useState } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
+
+import Header from './components/Header'
+import Footer from './components/Footer'
+
+import Home from './pages/Home'
+import About from './pages/About'
+import Skills from './pages/Skills'
+import Projects from './pages/Projects'
+import Education from './pages/Education'
+import Services from './pages/Services'
+import Contact from './pages/Contact'
+
+import './App.css'
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  return null
+}
+
+function App() {
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem('thomas-theme') !== 'light'
+  })
+
+  useEffect(() => {
+    document.documentElement.setAttribute(
+      'data-theme',
+      darkMode ? 'dark' : 'light'
+    )
+
+    localStorage.setItem(
+      'thomas-theme',
+      darkMode ? 'dark' : 'light'
+    )
+  }, [darkMode])
+
+  return (
+    <div className="app">
+      <ScrollToTop />
+
+      <Header
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+      />
+
+      <main className="page-content">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/skills" element={<Skills />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/education" element={<Education />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </main>
+
+      <Footer />
+    </div>
+  )
+}
+
+export default App
